@@ -1,7 +1,7 @@
 import { Body, Controller, Get, Param, Post, Query } from "@nestjs/common";
 import { TransactionService } from "../service/transaction.service";
 import type { CreateTransactionDto, ListTransactionsQuery } from "../dto/transaction.dto";
-import { ObjectValidationPipe, StringValidationPipe } from "src/pipe/validation.pipe";
+import { ObjectValidationPipe, StringValidationPipe } from "../../pipe/validation.pipe";
 import { createTransactionSchema, listTransactionsQuerySchema } from "../validation/transaction.validation";
 import * as Joi from 'joi';
 
@@ -28,7 +28,7 @@ export class TransactionController {
         return this.transactionService.getTransaction(id);
     }
 
-    @Post()
+    @Post('evaluate')
     evaluateTransaction(@Body(new ObjectValidationPipe(createTransactionSchema)) createTransactionDto: CreateTransactionDto) {
         return this.transactionService.evaluateTransaction(createTransactionDto);
     }
