@@ -1,3 +1,4 @@
+import { join } from 'path';
 import { Module } from '@nestjs/common';
 import { AppController } from './app.controller';
 import { AppService } from './app.service';
@@ -10,7 +11,10 @@ import { TransactionModule } from './transaction/transaction.module';
   imports: [
     ConfigModule.forRoot({
       isGlobal: true,
-      envFilePath: '.env',
+      envFilePath: [
+        join(process.cwd(), '.env'),
+        '.env',
+      ],
     }),
     ScheduleModule.forRoot(),
     TypeOrmModule.forRootAsync({
@@ -26,7 +30,7 @@ import { TransactionModule } from './transaction/transaction.module';
         synchronize: configService.get('NODE_ENV') !== 'production',
         logging: configService.get('NODE_ENV') === 'development',
         ssl: {
-          rejectUnauthorized: false,
+          rejectUnauthorized: true,
         },
       }),
       inject: [ConfigService],
