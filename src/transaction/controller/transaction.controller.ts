@@ -30,6 +30,6 @@ export class TransactionController {
 
     @Post()
     evaluateTransaction(@Body(new ObjectValidationPipe(createTransactionSchema)) createTransactionDto: CreateTransactionDto) {
-        return this.transactionService.createTransaction(createTransactionDto);
+        return this.transactionService.evaluateTransaction(createTransactionDto);
     }
 }

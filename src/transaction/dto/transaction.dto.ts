@@ -10,7 +10,6 @@ export interface CreateTransactionDto {
     occurredAt: Date;
 }
 
-/** Query shape after `listTransactionsQuerySchema` validation (defaults applied). */
 export interface ListTransactionsQuery {
     account_id?: string;
     flagged?: boolean;
