@@ -124,8 +124,8 @@ export class TransactionService {
     }
 
     private evaluateLargeAmount(amountKobo: number): { flagged: boolean; flagLabels: string[] } {
-        const thresholdKobo =
-            Number(this.configService.get('LARGE_AMOUNT_THRESHOLD_KOBO'));
+        const raw = this.configService.get<string>('LARGE_AMOUNT_THRESHOLD_KOBO');
+        const thresholdKobo = Number(String(raw ?? '').trim());
         if (amountKobo > thresholdKobo) {
             return { flagged: true, flagLabels: ['LARGE_AMOUNT'] };
         }
